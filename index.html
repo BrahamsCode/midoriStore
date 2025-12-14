@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Midori Store | Figuras Coleccionables Originales de Japón</title>
+    <title>★ Midori Store ★ | Figuras Coleccionables Originales de Japón</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
     <style>
         :root {
-            --midori: #2D5A27;
-            --midori-light: #4A7C42;
-            --midori-dark: #1A3518;
-            --cream: #F5F2EB;
-            --gold: #C9A227;
-            --ink: #1C1C1C;
+            --pink: #FF6B9D;
+            --pink-light: #FFB8D0;
+            --purple: #9B59B6;
+            --purple-dark: #6C3483;
+            --blue: #00D4FF;
+            --yellow: #FFE66D;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
             --white: #FFFFFF;
         }
 
@@ -29,30 +31,51 @@
         }
 
         body {
-            font-family: 'Zen Kaku Gothic New', sans-serif;
-            background-color: var(--cream);
-            color: var(--ink);
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: var(--darker);
+            color: var(--white);
             overflow-x: hidden;
         }
 
-        /* Animated Background Pattern */
-        .bg-pattern {
+        /* Animated Stars Background */
+        .stars-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: -1;
-            opacity: 0.03;
-            background-image: 
-                repeating-linear-gradient(
-                    45deg,
-                    var(--midori) 0,
-                    var(--midori) 1px,
-                    transparent 1px,
-                    transparent 20px
-                );
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--white);
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+            font-size: 1.5rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
         }
 
         /* Navigation */
@@ -65,34 +88,41 @@
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            background: linear-gradient(to bottom, rgba(245,242,235,0.95), rgba(245,242,235,0));
+            background: linear-gradient(to bottom, rgba(15,15,26,0.95), transparent);
             backdrop-filter: blur(10px);
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
         }
 
         .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--midori);
-            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
-            font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            animation: glow 2s infinite ease-in-out;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 157, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 40px rgba(155, 89, 182, 0.4); }
         }
 
         .logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--midori-dark);
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .nav-links {
@@ -103,27 +133,49 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--ink);
+            color: var(--white);
             font-weight: 500;
             font-size: 0.9rem;
             letter-spacing: 0.5px;
-            transition: color 0.3s;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pink), var(--blue));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         .nav-links a:hover {
-            color: var(--midori);
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
         }
 
         .whatsapp-nav {
-            background: var(--midori);
+            background: linear-gradient(135deg, #25D366, #128C7E) !important;
             color: var(--white) !important;
             padding: 0.6rem 1.2rem;
             border-radius: 50px;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
         }
 
         .whatsapp-nav:hover {
-            background: var(--midori-dark);
-            color: var(--white) !important;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-nav::after {
+            display: none;
         }
 
         /* Hero Section */
@@ -134,70 +186,153 @@
             justify-content: center;
             padding: 6rem 2rem 4rem;
             position: relative;
+            background: 
+                radial-gradient(ellipse at top, rgba(155, 89, 182, 0.2), transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(255, 107, 157, 0.15), transparent 50%),
+                radial-gradient(ellipse at bottom left, rgba(0, 212, 255, 0.1), transparent 50%);
         }
 
         .hero-content {
             text-align: center;
             max-width: 900px;
+            position: relative;
+            z-index: 10;
         }
 
-        .japanese-text {
-            font-size: 1rem;
-            letter-spacing: 8px;
-            color: var(--midori);
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease forwards;
+        .japanese-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease forwards;
+            backdrop-filter: blur(10px);
+        }
+
+        .japanese-badge::before {
+            content: '🇯🇵';
+        }
+
+        .japanese-badge span {
+            color: var(--pink-light);
+            font-weight: 500;
         }
 
         .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 10vw, 7rem);
-            font-weight: 700;
-            color: var(--midori-dark);
+            font-family: 'Dela Gothic One', cursive;
+            font-size: clamp(3rem, 12vw, 8rem);
             line-height: 1;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             opacity: 0;
             animation: fadeInUp 0.8s ease 0.2s forwards;
         }
 
-        .hero h1 span {
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .hero h1 .sub {
             display: block;
-            font-size: 0.4em;
-            font-family: 'Zen Kaku Gothic New', sans-serif;
-            font-weight: 400;
-            letter-spacing: 4px;
-            color: var(--midori-light);
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            font-size: 0.18em;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: var(--pink-light);
             margin-top: 0.5rem;
+        }
+
+        .hero-sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: sparkleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
         }
 
         .hero-description {
             font-size: 1.2rem;
-            color: var(--ink);
+            color: rgba(255, 255, 255, 0.8);
             max-width: 600px;
-            margin: 0 auto 2rem;
+            margin: 1.5rem auto 2rem;
             line-height: 1.8;
             opacity: 0;
             animation: fadeInUp 0.8s ease 0.4s forwards;
         }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--white);
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            box-shadow: 0 4px 20px rgba(45, 90, 39, 0.1);
-            font-size: 0.9rem;
-            font-weight: 500;
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
             opacity: 0;
             animation: fadeInUp 0.8s ease 0.6s forwards;
         }
 
-        .hero-badge::before {
-            content: '🇯🇵';
-            font-size: 1.2rem;
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--pink);
+            background: rgba(255, 107, 157, 0.1);
         }
 
         .scroll-indicator {
@@ -213,24 +348,48 @@
             animation: fadeIn 1s ease 1s forwards;
         }
 
-        .scroll-indicator span {
-            font-size: 0.75rem;
-            letter-spacing: 2px;
-            color: var(--midori);
+        .scroll-mouse {
+            width: 25px;
+            height: 40px;
+            border: 2px solid var(--pink);
+            border-radius: 15px;
+            position: relative;
         }
 
-        .scroll-line {
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--midori), transparent);
-            animation: scrollPulse 2s ease infinite;
+        .scroll-mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--pink);
+            border-radius: 2px;
+            animation: scrollDown 1.5s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 20px; }
         }
 
         /* Trust Section */
         .trust {
             padding: 4rem 2rem;
-            background: var(--midori-dark);
-            color: var(--white);
+            background: linear-gradient(180deg, var(--darker), var(--dark));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pink), var(--purple), var(--blue), transparent);
         }
 
         .trust-grid {
@@ -244,23 +403,72 @@
         .trust-item {
             text-align: center;
             padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .trust-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 107, 157, 0.05);
+            border-color: rgba(255, 107, 157, 0.2);
         }
 
         .trust-icon {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 1rem;
+            display: block;
         }
 
         .trust-item h3 {
             font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
+            color: var(--pink-light);
         }
 
         .trust-item p {
             font-size: 0.9rem;
-            opacity: 0.8;
+            opacity: 0.7;
             line-height: 1.6;
+        }
+
+        /* Section Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Dela Gothic One', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white), var(--pink-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.7;
+            line-height: 1.8;
         }
 
         /* About Section */
@@ -268,38 +476,6 @@
             padding: 6rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-tag {
-            display: inline-block;
-            background: var(--midori);
-            color: var(--white);
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-        }
-
-        .section-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 5vw, 3rem);
-            color: var(--midori-dark);
-            margin-bottom: 1rem;
-        }
-
-        .section-header p {
-            max-width: 600px;
-            margin: 0 auto;
-            color: var(--ink);
-            opacity: 0.7;
-            line-height: 1.8;
         }
 
         .about-content {
@@ -313,23 +489,44 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
+            position: relative;
+        }
+
+        .about-images::before {
+            content: '✨';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 2rem;
+            animation: sparkleFloat 3s ease-in-out infinite;
         }
 
         .about-img {
             aspect-ratio: 4/5;
-            background: linear-gradient(135deg, var(--midori-light), var(--midori-dark));
-            border-radius: 12px;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
-            font-size: 3rem;
+            font-size: 4rem;
             position: relative;
             overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
+            border-color: var(--pink);
         }
 
         .about-img:nth-child(2) {
             transform: translateY(2rem);
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+        }
+
+        .about-img:nth-child(2):hover {
+            transform: translateY(2rem) scale(1.02);
         }
 
         .about-img::after {
@@ -338,22 +535,26 @@
             bottom: 1rem;
             left: 1rem;
             font-size: 0.75rem;
-            background: rgba(0,0,0,0.5);
-            padding: 0.3rem 0.6rem;
-            border-radius: 4px;
+            background: rgba(0,0,0,0.6);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
         }
 
         .about-text h3 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Dela Gothic One', cursive;
             font-size: 2rem;
-            color: var(--midori-dark);
             margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .about-text p {
             line-height: 1.9;
             margin-bottom: 1.5rem;
-            color: var(--ink);
+            opacity: 0.8;
         }
 
         .guarantee-list {
@@ -364,27 +565,32 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
             font-weight: 500;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-left: 3px solid var(--pink);
+            transition: all 0.3s;
+        }
+
+        .guarantee-list li:hover {
+            background: rgba(255, 107, 157, 0.1);
+            transform: translateX(5px);
         }
 
         .guarantee-list li::before {
-            content: '✓';
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            background: var(--midori);
-            color: var(--white);
-            border-radius: 50%;
-            font-size: 0.75rem;
+            content: '⭐';
+            font-size: 1rem;
         }
 
         /* Products Section */
         .products {
             padding: 6rem 2rem;
-            background: var(--white);
+            background: 
+                radial-gradient(ellipse at top left, rgba(155, 89, 182, 0.1), transparent 40%),
+                radial-gradient(ellipse at bottom right, rgba(255, 107, 157, 0.1), transparent 40%),
+                var(--dark);
         }
 
         .products-container {
@@ -394,46 +600,94 @@
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 2rem;
         }
 
         .product-card {
-            background: var(--cream);
-            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
             overflow: hidden;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transition: all 0.4s ease;
             position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(155, 89, 182, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
         }
 
         .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(45, 90, 39, 0.15);
+            transform: translateY(-10px);
+            border-color: rgba(255, 107, 157, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 107, 157, 0.2);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
         }
 
         .product-badge {
             position: absolute;
             top: 1rem;
             left: 1rem;
-            background: var(--gold);
-            color: var(--ink);
-            padding: 0.3rem 0.8rem;
+            background: linear-gradient(135deg, var(--yellow), #FFA500);
+            color: var(--dark);
+            padding: 0.4rem 1rem;
             border-radius: 50px;
             font-size: 0.7rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 1px;
             z-index: 10;
+            box-shadow: 0 3px 10px rgba(255, 230, 109, 0.3);
+        }
+
+        .product-badge.limited {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: var(--white);
+        }
+
+        .product-badge.popular {
+            background: linear-gradient(135deg, var(--blue), #00FFB3);
+            color: var(--dark);
         }
 
         .product-image {
             aspect-ratio: 1;
-            background: linear-gradient(135deg, #e8e5de, #d4d0c7);
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
+            font-size: 5rem;
             position: relative;
             overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg);
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-image::before {
+            transform: rotate(45deg) translateY(100%);
         }
 
         .product-image::after {
@@ -442,8 +696,8 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 0.5rem;
-            background: rgba(0,0,0,0.5);
+            padding: 0.75rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
             color: white;
             font-size: 0.75rem;
             text-align: center;
@@ -451,89 +705,112 @@
 
         .product-info {
             padding: 1.5rem;
+            position: relative;
+            z-index: 1;
         }
 
         .product-brand {
             font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--midori);
+            font-weight: 800;
+            color: var(--pink);
             letter-spacing: 2px;
             margin-bottom: 0.5rem;
+            text-transform: uppercase;
         }
 
         .product-name {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            color: var(--ink);
             margin-bottom: 0.5rem;
             line-height: 1.4;
         }
 
         .product-details {
             font-size: 0.85rem;
-            color: var(--ink);
             opacity: 0.6;
             margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-details::before {
+            content: '📏';
         }
 
         .product-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .product-price {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--midori-dark);
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, var(--pink-light), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .product-price span {
             font-size: 0.9rem;
-            font-family: 'Zen Kaku Gothic New', sans-serif;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
         }
 
         .btn-consult {
-            background: var(--midori);
+            background: linear-gradient(135deg, var(--pink), var(--purple));
             color: var(--white);
             border: none;
-            padding: 0.6rem 1rem;
+            padding: 0.7rem 1.2rem;
             border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.3rem;
+            gap: 0.4rem;
         }
 
         .btn-consult:hover {
-            background: var(--midori-dark);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
         }
 
         /* CTA Section */
         .cta {
             padding: 6rem 2rem;
-            background: linear-gradient(135deg, var(--midori-dark) 0%, var(--midori) 100%);
-            color: var(--white);
+            background: linear-gradient(135deg, var(--purple-dark), var(--dark));
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
         .cta::before {
-            content: '緑';
+            content: '';
             position: absolute;
-            font-size: 30rem;
-            opacity: 0.03;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-weight: 700;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 157, 0.2), transparent 40%),
+                radial-gradient(circle at 80% 50%, rgba(0, 212, 255, 0.2), transparent 40%);
         }
+
+        .cta-deco {
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.03;
+            font-family: 'Dela Gothic One', cursive;
+        }
+
+        .cta-deco.left { left: -5%; top: 50%; transform: translateY(-50%); }
+        .cta-deco.right { right: -5%; top: 50%; transform: translateY(-50%); }
 
         .cta-content {
             position: relative;
@@ -542,15 +819,31 @@
             margin: 0 auto;
         }
 
-        .cta h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 5vw, 3rem);
+        .cta-emoji {
+            font-size: 4rem;
             margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta h2 {
+            font-family: 'Dela Gothic One', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white), var(--pink-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .cta p {
             font-size: 1.1rem;
-            opacity: 0.9;
+            opacity: 0.8;
             margin-bottom: 2rem;
             line-height: 1.8;
         }
@@ -559,45 +852,60 @@
             display: inline-flex;
             align-items: center;
             gap: 0.75rem;
-            background: #25D366;
+            background: linear-gradient(135deg, #25D366, #128C7E);
             color: var(--white);
-            padding: 1rem 2.5rem;
+            padding: 1.2rem 3rem;
             border-radius: 50px;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 700;
             text-decoration: none;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
         }
 
         .btn-whatsapp:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 35px rgba(37, 211, 102, 0.5);
         }
 
         .btn-whatsapp svg {
-            width: 24px;
-            height: 24px;
+            width: 28px;
+            height: 28px;
         }
 
         /* Footer */
         footer {
-            background: var(--ink);
-            color: var(--white);
-            padding: 3rem 2rem;
+            background: var(--darker);
+            padding: 4rem 2rem 2rem;
             text-align: center;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pink), var(--purple), var(--blue), transparent);
         }
 
         .footer-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 2rem;
             margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--pink), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .footer-text {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             opacity: 0.6;
             max-width: 400px;
-            margin: 0 auto 1.5rem;
+            margin: 0 auto 2rem;
             line-height: 1.6;
         }
 
@@ -609,25 +917,32 @@
         }
 
         .footer-social a {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--white);
+            font-size: 1.5rem;
             text-decoration: none;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .footer-social a:hover {
-            background: var(--midori);
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            transform: translateY(-3px);
+            border-color: transparent;
         }
 
         .footer-copy {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             opacity: 0.4;
+        }
+
+        .footer-copy span {
+            color: var(--pink);
         }
 
         /* Floating WhatsApp Button */
@@ -635,19 +950,27 @@
             position: fixed;
             bottom: 2rem;
             right: 2rem;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--white);
             text-decoration: none;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
             z-index: 1000;
-            transition: transform 0.3s;
-            animation: pulse 2s infinite;
+            transition: all 0.3s;
+            box-shadow: 
+                0 5px 25px rgba(37, 211, 102, 0.4),
+                0 0 0 0 rgba(37, 211, 102, 0.4);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4), 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0); }
         }
 
         .whatsapp-float:hover {
@@ -655,15 +978,26 @@
         }
 
         .whatsapp-float svg {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
         }
 
         /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
             }
             to {
                 opacity: 1;
@@ -676,21 +1010,11 @@
             to { opacity: 1; }
         }
 
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
-            50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6); }
-        }
-
         /* Mobile Menu */
         .mobile-menu-btn {
             display: none;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
             background: none;
             border: none;
             cursor: pointer;
@@ -698,9 +1022,10 @@
         }
 
         .mobile-menu-btn span {
-            width: 25px;
-            height: 2px;
-            background: var(--midori-dark);
+            width: 28px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            border-radius: 3px;
             transition: 0.3s;
         }
 
@@ -727,15 +1052,16 @@
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 70%;
-                max-width: 300px;
+                width: 75%;
+                max-width: 320px;
                 height: 100vh;
-                background: var(--cream);
+                background: var(--darker);
                 flex-direction: column;
                 padding: 5rem 2rem;
                 gap: 1.5rem;
                 transition: right 0.3s ease;
-                box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+                box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+                border-left: 1px solid rgba(255, 107, 157, 0.2);
             }
 
             .nav-links.active {
@@ -743,7 +1069,7 @@
             }
 
             .hero h1 {
-                font-size: clamp(2.5rem, 12vw, 4rem);
+                font-size: clamp(2.5rem, 14vw, 5rem);
             }
 
             .hero-description {
@@ -755,12 +1081,12 @@
             }
 
             .trust-item {
-                padding: 1rem;
+                padding: 1.5rem 1rem;
             }
 
             .products-grid {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 1rem;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 1.5rem;
             }
         }
 
@@ -781,17 +1107,36 @@
                 transform: none;
             }
 
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
             .whatsapp-float {
-                bottom: 1rem;
-                right: 1rem;
-                width: 50px;
-                height: 50px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 55px;
+                height: 55px;
+            }
+
+            .cta-deco {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="bg-pattern"></div>
+    <!-- Stars Background -->
+    <div class="stars-container" id="stars"></div>
+
+    <!-- Floating Particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;">⭐</div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;">✨</div>
+    <div class="particle" style="left: 35%; animation-delay: 4s;">💫</div>
+    <div class="particle" style="left: 50%; animation-delay: 1s;">🌟</div>
+    <div class="particle" style="left: 65%; animation-delay: 3s;">⭐</div>
+    <div class="particle" style="left: 80%; animation-delay: 5s;">✨</div>
+    <div class="particle" style="left: 90%; animation-delay: 2.5s;">💫</div>
 
     <!-- Navigation -->
     <nav>
@@ -800,10 +1145,10 @@
             <span class="logo-text">Midori Store</span>
         </div>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#productos">Catálogo</a></li>
-            <li><a href="#contacto" class="whatsapp-nav">Contactar</a></li>
+            <li><a href="#inicio">✦ Inicio</a></li>
+            <li><a href="#nosotros">✦ Nosotros</a></li>
+            <li><a href="#productos">✦ Catálogo</a></li>
+            <li><a href="#contacto" class="whatsapp-nav">💬 Contactar</a></li>
         </ul>
         <button class="mobile-menu-btn" id="mobileMenuBtn">
             <span></span>
@@ -814,22 +1159,37 @@
 
     <!-- Hero Section -->
     <section class="hero" id="inicio">
+        <div class="hero-sparkles">
+            <span class="sparkle" style="top: 15%; left: 10%;">✨</span>
+            <span class="sparkle" style="top: 25%; right: 15%; animation-delay: 0.5s;">⭐</span>
+            <span class="sparkle" style="top: 60%; left: 8%; animation-delay: 1s;">💫</span>
+            <span class="sparkle" style="top: 70%; right: 10%; animation-delay: 1.5s;">✨</span>
+            <span class="sparkle" style="top: 40%; left: 5%; animation-delay: 2s;">🌟</span>
+        </div>
         <div class="hero-content">
-            <p class="japanese-text">日本から直接</p>
-            <h1>Midori Store
-                <span>Figuras Coleccionables Originales</span>
+            <div class="japanese-badge">
+                <span>日本から直接 — Directo de Japón</span>
+            </div>
+            <h1>
+                <span class="gradient-text">Midori Store</span>
+                <span class="sub">★ FIGURAS ORIGINALES ★</span>
             </h1>
             <p class="hero-description">
-                Traemos directamente desde Japón las mejores figuras coleccionables de Bandai, 
-                Good Smile Company y más marcas premium. 100% originales, sin imitaciones.
+                Traemos las mejores figuras coleccionables de <strong>Bandai</strong>, 
+                <strong>Good Smile Company</strong>, <strong>Kotobukiya</strong> y más marcas premium 
+                directamente desde Japón. 100% originales, cero imitaciones. ¡Tu colección lo merece!
             </p>
-            <div class="hero-badge">
-                Compra directa desde Osaka, Japón
+            <div class="hero-cta">
+                <a href="#productos" class="btn-primary">
+                    🎭 Ver Catálogo
+                </a>
+                <a href="#nosotros" class="btn-secondary">
+                    📸 Conoce más
+                </a>
             </div>
         </div>
         <div class="scroll-indicator">
-            <span>SCROLL</span>
-            <div class="scroll-line"></div>
+            <div class="scroll-mouse"></div>
         </div>
     </section>
 
@@ -837,24 +1197,24 @@
     <section class="trust">
         <div class="trust-grid">
             <div class="trust-item">
-                <div class="trust-icon">🎌</div>
-                <h3>Directo de Japón</h3>
-                <p>Compramos en tiendas oficiales japonesas y las traemos personalmente a Perú</p>
+                <span class="trust-icon">🗾</span>
+                <h3>Directo de Akihabara</h3>
+                <p>Compramos en las tiendas más exclusivas de Japón y lo traemos personalmente a Perú</p>
             </div>
             <div class="trust-item">
-                <div class="trust-icon">✨</div>
+                <span class="trust-icon">💎</span>
                 <h3>100% Originales</h3>
-                <p>Solo productos genuinos de Bandai, Good Smile Company, Kotobukiya y más</p>
+                <p>Solo productos genuinos con sello de fábrica. ¡Nada de bootlegs!</p>
             </div>
             <div class="trust-item">
-                <div class="trust-icon">📦</div>
-                <h3>Variedad de Tamaños</h3>
-                <p>Figuras desde varias escalas, pequeñas, grandes y detalladas</p>
+                <span class="trust-icon">📦</span>
+                <h3>Todos los Tamaños</h3>
+                <p>Desde Nendoroids de 10cm hasta figuras escala 1/4 ultra detalladas</p>
             </div>
             <div class="trust-item">
-                <div class="trust-icon">💬</div>
-                <h3>Atención Personalizada</h3>
-                <p>Resolvemos todas tus dudas por WhatsApp antes de tu compra</p>
+                <span class="trust-icon">💬</span>
+                <h3>Atención Otaku</h3>
+                <p>Hablamos tu idioma. Resolvemos todas tus dudas por WhatsApp</p>
             </div>
         </div>
     </section>
@@ -862,32 +1222,33 @@
     <!-- About Section -->
     <section class="about" id="nosotros">
         <div class="section-header">
-            <span class="section-tag">NUESTRA HISTORIA</span>
+            <span class="section-tag">✨ NUESTRA HISTORIA</span>
             <h2>¿Por qué Midori Store?</h2>
             <p>Porque la pasión por el coleccionismo merece productos auténticos</p>
         </div>
         <div class="about-content">
             <div class="about-images">
                 <div class="about-img">📸</div>
-                <div class="about-img">🗾</div>
+                <div class="about-img">🏯</div>
             </div>
             <div class="about-text">
-                <h3>Desde Japón con amor por los coleccionistas</h3>
+                <h3>Desde Japón para verdaderos fans ✨</h3>
                 <p>
-                    Actualmente me encuentro en Japón, visitando las mejores tiendas especializadas 
-                    en figuras coleccionables. Cada producto que ves en esta tienda lo selecciono 
-                    personalmente, verificando su autenticidad y calidad.
+                    Actualmente me encuentro en <strong>Japón</strong>, recorriendo Akihabara, 
+                    Nakano Broadway y las mejores tiendas especializadas. Cada figura que ves 
+                    aquí la selecciono personalmente, verificando su autenticidad y calidad.
                 </p>
                 <p>
-                    En Perú hay muchas imitaciones que no hacen justicia a los verdaderos diseños 
-                    de estas obras de arte. Por eso nace Midori Store: para que los coleccionistas 
+                    En Perú hay muchas imitaciones que no hacen justicia a los diseños originales.
+                    Por eso nace <strong>Midori Store</strong>: para que los otakus y coleccionistas 
                     peruanos tengan acceso a productos 100% originales a precios justos.
                 </p>
                 <ul class="guarantee-list">
                     <li>Productos con sello oficial de fábrica</li>
-                    <li>Fotos reales desde Japón de cada producto</li>
-                    <li>Embalaje cuidadoso para transporte seguro</li>
-                    <li>Asesoría sobre autenticidad de figuras</li>
+                    <li>Fotos reales desde Japón de cada figura</li>
+                    <li>Embalaje premium para transporte seguro</li>
+                    <li>Asesoría para identificar figuras originales</li>
+                    <li>Pre-orders de figuras exclusivas</li>
                 </ul>
             </div>
         </div>
@@ -897,9 +1258,9 @@
     <section class="products" id="productos">
         <div class="products-container">
             <div class="section-header">
-                <span class="section-tag">CATÁLOGO</span>
+                <span class="section-tag">🎭 CATÁLOGO</span>
                 <h2>Figuras Disponibles</h2>
-                <p>Próximas a llegar a Perú. Reserva la tuya contactándome por WhatsApp</p>
+                <p>Próximas a llegar a Perú. ¡Reserva la tuya antes que se agoten!</p>
             </div>
             <div class="products-grid">
                 <!-- Product 1 -->
@@ -907,27 +1268,27 @@
                     <span class="product-badge">NUEVO</span>
                     <div class="product-image">🎭</div>
                     <div class="product-info">
-                        <span class="product-brand">BANDAI</span>
+                        <span class="product-brand">BANDAI SPIRITS</span>
                         <h3 class="product-name">Nombre de la Figura</h3>
-                        <p class="product-details">15cm • Serie/Anime</p>
+                        <p class="product-details">15cm • Serie / Anime</p>
                         <div class="product-footer">
-                            <span class="product-price"><span>S/</span> 299</span>
-                            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20la%20figura%20[Nombre]" class="btn-consult">Consultar</a>
+                            <span class="product-price"><span>S/</span>299</span>
+                            <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20la%20figura%20[Nombre]%20de%20Midori%20Store%20✨" class="btn-consult">Consultar ✨</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Product 2 -->
                 <div class="product-card">
-                    <span class="product-badge">POPULAR</span>
-                    <div class="product-image">⚔️</div>
+                    <span class="product-badge popular">POPULAR</span>
+                    <div class="product-image">🐱</div>
                     <div class="product-info">
-                        <span class="product-brand">GOOD SMILE</span>
-                        <h3 class="product-name">Nombre de la Figura</h3>
+                        <span class="product-brand">GOOD SMILE COMPANY</span>
+                        <h3 class="product-name">Nendoroid - Nombre</h3>
                         <p class="product-details">10cm • Nendoroid</p>
                         <div class="product-footer">
-                            <span class="product-price"><span>S/</span> 199</span>
-                            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20la%20figura%20[Nombre]" class="btn-consult">Consultar</a>
+                            <span class="product-price"><span>S/</span>199</span>
+                            <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20el%20Nendoroid%20[Nombre]%20✨" class="btn-consult">Consultar ✨</a>
                         </div>
                     </div>
                 </div>
@@ -937,40 +1298,40 @@
                     <div class="product-image">🐉</div>
                     <div class="product-info">
                         <span class="product-brand">BANDAI</span>
-                        <h3 class="product-name">Nombre de la Figura</h3>
+                        <h3 class="product-name">S.H.Figuarts - Nombre</h3>
                         <p class="product-details">18cm • Dragon Ball</p>
                         <div class="product-footer">
-                            <span class="product-price"><span>S/</span> 349</span>
-                            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20la%20figura%20[Nombre]" class="btn-consult">Consultar</a>
+                            <span class="product-price"><span>S/</span>349</span>
+                            <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20la%20figura%20SHF%20[Nombre]%20✨" class="btn-consult">Consultar ✨</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Product 4 -->
                 <div class="product-card">
-                    <span class="product-badge">LIMITADO</span>
+                    <span class="product-badge limited">LIMITADO</span>
                     <div class="product-image">🌸</div>
                     <div class="product-info">
                         <span class="product-brand">KOTOBUKIYA</span>
                         <h3 class="product-name">Nombre de la Figura</h3>
                         <p class="product-details">22cm • Escala 1/7</p>
                         <div class="product-footer">
-                            <span class="product-price"><span>S/</span> 599</span>
-                            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20la%20figura%20[Nombre]" class="btn-consult">Consultar</a>
+                            <span class="product-price"><span>S/</span>599</span>
+                            <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20la%20figura%20escala%201/7%20[Nombre]%20✨" class="btn-consult">Consultar ✨</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Product 5 -->
                 <div class="product-card">
-                    <div class="product-image">🦊</div>
+                    <div class="product-image">⚔️</div>
                     <div class="product-info">
                         <span class="product-brand">MEGAHOUSE</span>
-                        <h3 class="product-name">Nombre de la Figura</h3>
+                        <h3 class="product-name">Portrait.Of.Pirates</h3>
                         <p class="product-details">17cm • One Piece</p>
                         <div class="product-footer">
-                            <span class="product-price"><span>S/</span> 449</span>
-                            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20la%20figura%20[Nombre]" class="btn-consult">Consultar</a>
+                            <span class="product-price"><span>S/</span>449</span>
+                            <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20la%20figura%20P.O.P%20[Nombre]%20✨" class="btn-consult">Consultar ✨</a>
                         </div>
                     </div>
                 </div>
@@ -978,14 +1339,14 @@
                 <!-- Product 6 -->
                 <div class="product-card">
                     <span class="product-badge">PRE-ORDER</span>
-                    <div class="product-image">⭐</div>
+                    <div class="product-image">🔥</div>
                     <div class="product-info">
-                        <span class="product-brand">BANDAI</span>
+                        <span class="product-brand">ANIPLEX</span>
                         <h3 class="product-name">Nombre de la Figura</h3>
                         <p class="product-details">12cm • Demon Slayer</p>
                         <div class="product-footer">
-                            <span class="product-price"><span>S/</span> 279</span>
-                            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20la%20figura%20[Nombre]" class="btn-consult">Consultar</a>
+                            <span class="product-price"><span>S/</span>279</span>
+                            <a href="https://wa.me/51918887860?text=¡Hola!%20Quiero%20hacer%20pre-order%20de%20[Nombre]%20✨" class="btn-consult">Consultar ✨</a>
                         </div>
                     </div>
                 </div>
@@ -995,44 +1356,66 @@
 
     <!-- CTA Section -->
     <section class="cta" id="contacto">
+        <span class="cta-deco left">緑</span>
+        <span class="cta-deco right">店</span>
         <div class="cta-content">
+            <span class="cta-emoji">🎌</span>
             <h2>¿Listo para tu próxima figura?</h2>
             <p>
-                Contáctame por WhatsApp para consultar disponibilidad, precios actualizados 
-                y coordinar tu pedido. ¡Respuesta rápida garantizada!
+                Escríbeme por WhatsApp para consultar disponibilidad, precios y coordinar tu pedido. 
+                ¡Respuesta rápida garantizada! También acepto pedidos especiales de figuras que quieras.
             </p>
-            <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20saber%20más%20sobre%20las%20figuras%20de%20Midori%20Store" class="btn-whatsapp">
+            <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20saber%20más%20sobre%20las%20figuras%20de%20Midori%20Store%20✨🎌" class="btn-whatsapp">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
-                Escríbeme por WhatsApp
+                ¡Escríbeme por WhatsApp!
             </a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-logo">Midori Store</div>
+        <div class="footer-logo">★ Midori Store ★</div>
         <p class="footer-text">
             Tu tienda de figuras coleccionables originales importadas directamente desde Japón. 
-            Lima, Perú.
+            Lima, Perú 🇵🇪
         </p>
         <div class="footer-social">
-            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Instagram">📸</a>
             <a href="#" title="TikTok">🎵</a>
             <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Twitter/X">🐦</a>
         </div>
-        <p class="footer-copy">© 2024 Midori Store. Todos los derechos reservados.</p>
+        <p class="footer-copy">© 2024 <span>Midori Store</span>. Hecho con 💚 para otakus.</p>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/51918887860?text=Hola!%20Me%20interesa%20saber%20más%20sobre%20las%20figuras%20de%20Midori%20Store" class="whatsapp-float" title="Contactar por WhatsApp">
+    <a href="https://wa.me/51918887860?text=¡Hola!%20Me%20interesa%20saber%20más%20sobre%20las%20figuras%20de%20Midori%20Store%20✨🎌" class="whatsapp-float" title="Contactar por WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
     </a>
 
     <script>
+        // Generate Stars
+        function generateStars() {
+            const container = document.getElementById('stars');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+        generateStars();
+
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
@@ -1065,19 +1448,36 @@
 
         document.querySelectorAll('.product-card, .trust-item, .about-content').forEach(el => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
+            el.style.transform = 'translateY(40px)';
             el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
             observer.observe(el);
+        });
+
+        // Staggered animation for product cards
+        document.querySelectorAll('.product-card').forEach((card, index) => {
+            card.style.transitionDelay = (index * 0.1) + 's';
         });
 
         // Navbar background on scroll
         window.addEventListener('scroll', () => {
             const nav = document.querySelector('nav');
             if (window.scrollY > 100) {
-                nav.style.background = 'rgba(245,242,235,0.98)';
+                nav.style.background = 'rgba(15,15,26,0.98)';
             } else {
-                nav.style.background = 'linear-gradient(to bottom, rgba(245,242,235,0.95), rgba(245,242,235,0))';
+                nav.style.background = 'linear-gradient(to bottom, rgba(15,15,26,0.95), transparent)';
             }
+        });
+
+        // Parallax effect for sparkles
+        document.addEventListener('mousemove', (e) => {
+            const sparkles = document.querySelectorAll('.sparkle');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            sparkles.forEach((sparkle, index) => {
+                const speed = (index + 1) * 10;
+                sparkle.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
         });
     </script>
 </body>
